@@ -1,0 +1,26 @@
+-- LocalScript (StarterPlayerScripts)
+local Players = game:GetService("Players")
+local LocalPlayer = Players.LocalPlayer
+
+-- Function to highlight a character
+local function highlightCharacter(character)
+	if not character then return end
+	local highlight = character:FindFirstChildOfClass("Highlight")
+	if not highlight then
+		highlight = Instance.new("Highlight")
+		highlight.Parent = character
+	end
+	highlight.FillColor = Color3.fromRGB(255, 255, 0) -- Yellow
+	highlight.OutlineColor = Color3.fromRGB(255, 255, 255) -- White
+end
+
+-- Loop every 1 second
+while true do
+	print("HI") -- prints to console/output
+	for _, player in ipairs(Players:GetPlayers()) do
+		if player ~= LocalPlayer and player.Character then
+			highlightCharacter(player.Character)
+		end
+	end
+	task.wait(1)
+end
